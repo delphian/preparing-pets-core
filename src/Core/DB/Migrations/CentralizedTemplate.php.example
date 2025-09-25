@@ -1,0 +1,216 @@
+<?php
+/**
+ * Centralized Migration Template (For Simple Plugins)
+ *
+ * Place in: src/Migrations/V###_Description.php
+ * Namespace: Preparing_Pets\[PluginSuffix]\Migrations
+ *
+ * Use this approach for:
+ * - Simple plugins with few tables (< 5 tables)
+ * - Single-purpose plugins
+ * - Plugins where feature-based organization is overkill
+ *
+ * Note: Feature-based organization is the RECOMMENDED approach.
+ * Use this centralized approach only when simplicity is more important
+ * than modularity and scalability.
+ *
+ * @package Preparing_Pets_[PluginSuffix]\Migrations
+ * @since 1.0.0
+ * @author Preparing Pets
+ */
+
+namespace Preparing_Pets\SimplePlugin\Migrations;
+
+use Preparing_Pets\Core\DB\BaseMigration;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Example centralized migration for simple plugins
+ *
+ * This demonstrates the acceptable approach for simple plugins
+ * where all migrations are centralized in one directory.
+ */
+class V100_InitialSchema extends BaseMigration {
+
+    /**
+     * Target version for this migration
+     *
+     * @return string HARDCODED target version (never use get_plugin_data here)
+     */
+    public function targetVersion(): string {
+        return '1.0.0'; // HARDCODED target version
+    }
+
+    /**
+     * Execute the migration
+     *
+     * Creates all initial tables for the simple plugin
+     *
+     * @return void
+     */
+    protected function migrate(): void {
+        $this->logger->info("🔄 Creating initial schema for simple plugin");
+
+        // Create main plugin table
+        $this->createMainTable();
+
+        // Create settings table
+        $this->createSettingsTable();
+
+        $this->logger->info("✅ Initial schema created successfully");
+    }
+
+    /**
+     * Check if this migration should run
+     *
+     * @param \wpdb $wpdb WordPress database object
+     * @param \Preparing_Pets\Core\DB\SchemaInspector $inspector Database inspector
+     * @return bool True if migration should run
+     */
+    public function canRun(\wpdb $wpdb, \Preparing_Pets\Core\DB\SchemaInspector $inspector): bool {
+        $main_table = $wpdb->prefix . 'simple_plugin_main';
+        $settings_table = $wpdb->prefix . 'simple_plugin_settings';
+
+        // Run if either table doesn't exist
+        return !$inspector->tableExists($main_table) ||
+               !$inspector->tableExists($settings_table);
+    }
+
+    /**
+     * Create main plugin table
+     *
+     * @return void
+     */
+    private function createMainTable(): void {
+        $table = $this->wpdb->prefix . 'simple_plugin_main';
+        $charset = $this->getCharsetCollate();
+
+        $sql = "CREATE TABLE `{$table}` (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            user_id BIGINT UNSIGNED NOT NULL COMMENT 'WordPress user ID',
+            title VARCHAR(255) NOT NULL COMMENT 'Item title',
+            description TEXT NULL COMMENT 'Item description',
+            status ENUM('active', 'inactive', 'pending') NOT NULL DEFAULT 'active',
+            data LONGTEXT NULL COMMENT 'JSON data storage',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY idx_user_id (user_id),
+            KEY idx_status (status),
+            KEY idx_created_at (created_at),
+            KEY idx_user_status (user_id, status)
+        ) {$charset};";
+
+        $this->dbDelta($sql);
+        $this->logger->info("Created main table: {$table}");
+    }
+
+    /**
+     * Create settings table
+     *
+     * @return void
+     */
+    private function createSettingsTable(): void {
+        $table = $this->wpdb->prefix . 'simple_plugin_settings';
+        $charset = $this->getCharsetCollate();
+
+        $sql = "CREATE TABLE `{$table}` (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            setting_key VARCHAR(100) NOT NULL COMMENT 'Setting identifier',
+            setting_value LONGTEXT NULL COMMENT 'Setting value (JSON or text)',
+            setting_type ENUM('string', 'json', 'boolean', 'integer') NOT NULL DEFAULT 'string',
+            is_autoload BOOLEAN NOT NULL DEFAULT FALSE COMMENT 'Load on plugin init',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            UNIQUE KEY idx_setting_key (setting_key),
+            KEY idx_autoload (is_autoload),
+            KEY idx_type (setting_type)
+        ) {$charset};";
+
+        $this->dbDelta($sql);
+        $this->logger->info("Created settings table: {$table}");
+    }
+}
+
+/**
+ * Example of a follow-up migration in centralized approach
+ */
+class V110_AddIndexesAndColumns extends BaseMigration {
+
+    /**
+     * Target version for this migration
+     *
+     * @return string HARDCODED target version
+     */
+    public function targetVersion(): string {
+        return '1.1.0'; // HARDCODED target version
+    }
+
+    /**
+     * Execute the migration
+     *
+     * Adds new columns and indexes to existing tables
+     *
+     * @return void
+     */
+    protected function migrate(): void {
+        $this->logger->info("🔄 Adding new columns and indexes");
+
+        // Update main table with new columns
+        $this->updateMainTable();
+
+        $this->logger->info("✅ Schema updates completed successfully");
+    }
+
+    /**
+     * Check if this migration should run
+     *
+     * @param \wpdb $wpdb WordPress database object
+     * @param \Preparing_Pets\Core\DB\SchemaInspector $inspector Database inspector
+     * @return bool True if migration should run
+     */
+    public function canRun(\wpdb $wpdb, \Preparing_Pets\Core\DB\SchemaInspector $inspector): bool {
+        $main_table = $wpdb->prefix . 'simple_plugin_main';
+
+        // Check if table exists and new column doesn't exist
+        return $inspector->tableExists($main_table) &&
+               !$inspector->columnExists($main_table, 'priority');
+    }
+
+    /**
+     * Update main table with new columns
+     *
+     * @return void
+     */
+    private function updateMainTable(): void {
+        $table = $this->wpdb->prefix . 'simple_plugin_main';
+        $charset = $this->getCharsetCollate();
+
+        // Use complete CREATE TABLE statement for dbDelta
+        $sql = "CREATE TABLE `{$table}` (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            user_id BIGINT UNSIGNED NOT NULL COMMENT 'WordPress user ID',
+            title VARCHAR(255) NOT NULL COMMENT 'Item title',
+            description TEXT NULL COMMENT 'Item description',
+            priority TINYINT UNSIGNED NOT NULL DEFAULT 1 COMMENT 'Priority level (1-10)',
+            status ENUM('active', 'inactive', 'pending') NOT NULL DEFAULT 'active',
+            data LONGTEXT NULL COMMENT 'JSON data storage',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY idx_user_id (user_id),
+            KEY idx_status (status),
+            KEY idx_priority (priority),
+            KEY idx_created_at (created_at),
+            KEY idx_user_status (user_id, status),
+            KEY idx_priority_status (priority, status)
+        ) {$charset};";
+
+        $this->dbDelta($sql);
+        $this->logger->info("Updated main table with priority column: {$table}");
+    }
+}

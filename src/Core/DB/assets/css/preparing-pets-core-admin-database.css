@@ -1,0 +1,127 @@
+/**
+ * Admin CSS for Database Management
+ * 
+ * @package Preparing_Pets_Core\Core\DB\Admin
+ * @since 1.0.17
+ * @author Preparing Pets
+ */
+
+/* Database Section Styling */
+.prep-ppc-database-section {
+    margin-bottom: 30px;
+}
+
+/* No History Message */
+.prep-ppc-no-history {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    margin: 10px 0;
+    color: #666;
+}
+
+.prep-ppc-no-history p {
+    margin: 0;
+    font-style: italic;
+}
+
+/* No Migrations Message */
+.prep-ppc-no-migrations {
+    background: #f9f9f9;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px;
+    margin: 10px 0;
+    color: #666;
+}
+
+.prep-ppc-no-migrations p {
+    margin: 0;
+    font-style: italic;
+}
+
+/* Migration Actions */
+.prep-ppc-migration-actions {
+    margin-top: 20px;
+}
+
+.prep-ppc-migration-actions .description {
+    margin-top: 8px;
+    font-style: italic;
+    color: #666;
+}
+
+/* Migration Success/Error Messages */
+.prep-ppc-migration-success {
+    background: #d1f5d3;
+    border: 1px solid #28a745;
+    border-radius: 4px;
+    padding: 15px;
+    margin: 10px 0;
+    color: #155724;
+}
+
+.prep-ppc-migration-error {
+    background: #f8d7da;
+    border: 1px solid #dc3545;
+    border-radius: 4px;
+    padding: 15px;
+    margin: 10px 0;
+    color: #721c24;
+}
+
+.prep-ppc-migration-success p,
+.prep-ppc-migration-error p {
+    margin: 0;
+}
+
+/* Pending Migrations Table Column Widths */
+.prep-ppc-pending-table th:nth-child(1) {
+    width: 14%; /* Plugin */
+}
+
+.prep-ppc-pending-table th:nth-child(2) {
+    width: 12%; /* Current DB Version */
+}
+
+.prep-ppc-pending-table th:nth-child(3) {
+    width: 12%; /* Current Plugin Version */
+}
+
+.prep-ppc-pending-table th:nth-child(4) {
+    width: 12%; /* Target Version */
+}
+
+.prep-ppc-pending-table th:nth-child(5) {
+    width: 20%; /* Migration File */
+}
+
+.prep-ppc-pending-table th:nth-child(6) {
+    width: 25%; /* Description */
+}
+
+.prep-ppc-pending-table th:nth-child(7) {
+    width: 5%; /* Status */
+}
+
+/* Migration History Table Column Widths */
+.prep-ppc-history-table th:nth-child(1) {
+    width: 20%; /* Plugin */
+}
+
+.prep-ppc-history-table th:nth-child(2) {
+    width: 36%; /* Migration Class */
+}
+
+.prep-ppc-history-table th:nth-child(3) {
+    width: 12%; /* Target Version */
+}
+
+.prep-ppc-history-table th:nth-child(4) {
+    width: 17%; /* Completed At */
+}
+
+.prep-ppc-history-table th:nth-child(5) {
+    width: 15%; /* Execution Time */
+}

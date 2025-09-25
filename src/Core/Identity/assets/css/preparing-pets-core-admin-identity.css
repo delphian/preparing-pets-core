@@ -1,0 +1,337 @@
+/**
+ * Admin CSS for Identity Management
+ * 
+ * @package Preparing_Pets_Core\Identity\Admin
+ * @since 1.0.0
+ * @author Preparing Pets
+ */
+
+/* Overview Cards */
+.prep-ppc-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+    margin-bottom: 30px;
+}
+
+.prep-ppc-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    text-align: center;
+}
+
+.prep-ppc-card h3 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    color: #646970;
+}
+
+.prep-ppc-card h4 {
+    margin-top: 0;
+    margin-bottom: 15px;
+    font-size: 16px;
+    font-weight: 600;
+    color: #1d2327;
+}
+
+.prep-ppc-stat-number {
+    font-size: 32px;
+    font-weight: 700;
+    color: #135e96;
+    line-height: 1;
+    margin-bottom: 8px;
+}
+
+.prep-ppc-card p {
+    margin: 0;
+    color: #646970;
+    font-size: 13px;
+}
+
+/* Identity Profile */
+.prep-ppc-identity-profile {
+    margin-top: 30px;
+}
+
+.prep-ppc-identity-profile h3 {
+    margin-bottom: 20px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.prep-ppc-identity-profile .prep-ppc-card {
+    text-align: left;
+    margin-bottom: 20px;
+}
+
+.prep-ppc-identity-profile .widefat th {
+    width: 150px;
+    font-weight: 600;
+    padding: 8px 12px;
+    background: #f6f7f7;
+}
+
+.prep-ppc-identity-profile .widefat td {
+    padding: 8px 12px;
+}
+
+.prep-ppc-identity-profile code {
+    background: #f6f7f7;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+.prep-ppc-identity-profile pre {
+    background: #f6f7f7;
+    border: 1px solid #ddd;
+    border-radius: 3px;
+    padding: 10px;
+    margin: 5px 0;
+    overflow-x: auto;
+}
+
+.prep-ppc-identity-profile details summary {
+    cursor: pointer;
+    color: #135e96;
+    font-weight: 500;
+}
+
+.prep-ppc-identity-profile details[open] summary {
+    margin-bottom: 8px;
+}
+
+/* Search Form */
+.prep-ppc-search-form .form-table th {
+    width: 150px;
+}
+
+/* Recent Identities */
+.prep-ppc-recent-identities {
+    margin-top: 30px;
+}
+
+.prep-ppc-recent-identities h3 {
+    margin-bottom: 15px;
+}
+
+/* System Information */
+.prep-ppc-system-info {
+    margin-top: 30px;
+}
+
+.prep-ppc-system-info h3 {
+    margin-bottom: 15px;
+}
+
+.prep-ppc-system-info ul {
+    background: #f6f7f7;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    padding: 15px 20px;
+    margin: 0;
+}
+
+.prep-ppc-system-info li {
+    margin-bottom: 8px;
+}
+
+.prep-ppc-system-info li:last-child {
+    margin-bottom: 0;
+}
+
+.prep-ppc-system-info code {
+    background: #fff;
+    border: 1px solid #ddd;
+    padding: 2px 6px;
+    border-radius: 3px;
+    font-size: 12px;
+}
+
+/* Tools Section */
+.prep-ppc-tools h3 {
+    margin-bottom: 10px;
+}
+
+.prep-ppc-tool-card {
+    background: #fff;
+    border: 1px solid #ccd0d4;
+    border-radius: 4px;
+    padding: 20px;
+    margin-bottom: 20px;
+}
+
+.prep-ppc-tool-card h4 {
+    margin-top: 0;
+    margin-bottom: 10px;
+    color: #1d2327;
+}
+
+.prep-ppc-tool-card p {
+    margin-bottom: 15px;
+    color: #646970;
+}
+
+.prep-ppc-tool-card ul {
+    margin-bottom: 0;
+}
+
+.prep-ppc-tool-card li {
+    margin-bottom: 5px;
+}
+
+/* Identities List */
+.prep-ppc-identities-list .tablenav {
+    margin-bottom: 10px;
+}
+
+.prep-ppc-identities-list .tablenav-pages {
+    float: right;
+}
+
+.prep-ppc-identities-list .displaying-num {
+    margin-right: 10px;
+}
+
+/* Admin Content */
+.prep-ppc-identity-admin-content {
+    margin-top: 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 782px) {
+    .prep-ppc-cards {
+        grid-template-columns: 1fr;
+    }
+    
+    .prep-ppc-identity-profile .widefat th {
+        width: 120px;
+        font-size: 12px;
+    }
+    
+    .prep-ppc-identity-profile .widefat td {
+        font-size: 12px;
+    }
+}
+
+@media (max-width: 480px) {
+    .prep-ppc-card {
+        padding: 15px;
+    }
+    
+    .prep-ppc-stat-number {
+        font-size: 24px;
+    }
+    
+    .prep-ppc-tool-card {
+        padding: 15px;
+    }
+}
+
+/* WordPress Color Scheme Compatibility */
+.wp-core-ui .prep-ppc-card .button-primary {
+    background: #2271b1;
+    border-color: #2271b1;
+}
+
+.wp-core-ui .prep-ppc-card .button-primary:hover {
+    background: #135e96;
+    border-color: #135e96;
+}
+
+/* Loading States */
+.prep-ppc-loading {
+    opacity: 0.6;
+    pointer-events: none;
+}
+
+.prep-ppc-loading::after {
+    content: " (Loading...)";
+    color: #646970;
+    font-style: italic;
+}
+
+/* Status Indicators */
+.prep-ppc-status-green {
+    color: #00a32a;
+}
+
+.prep-ppc-status-orange {
+    color: #dba617;
+}
+
+.prep-ppc-status-red {
+    color: #d63638;
+}
+
+/* Notices */
+.prep-ppc-notice {
+    background: #fff;
+    border-left: 4px solid #72aee6;
+    box-shadow: 0 1px 1px rgba(0, 0, 0, 0.04);
+    margin: 20px 0;
+    padding: 12px;
+}
+
+.prep-ppc-notice.notice-warning {
+    border-left-color: #dba617;
+}
+
+.prep-ppc-notice.notice-error {
+    border-left-color: #d63638;
+}
+
+.prep-ppc-notice.notice-success {
+    border-left-color: #00a32a;
+}
+
+/* Data Tables */
+.prep-ppc-data-table {
+    margin-top: 15px;
+}
+
+.prep-ppc-data-table th {
+    background: #f6f7f7;
+    font-weight: 600;
+    padding: 10px;
+}
+
+.prep-ppc-data-table td {
+    padding: 8px 10px;
+    border-bottom: 1px solid #ddd;
+}
+
+.prep-ppc-data-table tbody tr:hover {
+    background: #f9f9f9;
+}
+
+/* Delete Button Styling */
+.delete-identity-btn {
+    color: #b32d2e;
+    border-color: #b32d2e;
+    margin-left: 5px;
+}
+
+.delete-identity-btn:hover {
+    color: #fff;
+    background-color: #b32d2e;
+    border-color: #b32d2e;
+}
+
+/* Action Buttons Container */
+.prep-ppc-actions {
+    white-space: nowrap;
+}
+
+.prep-ppc-actions .button {
+    margin-right: 5px;
+}
+
+.prep-ppc-actions .button:last-child {
+    margin-right: 0;
+}

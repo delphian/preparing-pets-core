@@ -1,0 +1,138 @@
+<?php
+/**
+ * Feature-Based Migration Template (RECOMMENDED)
+ *
+ * Place in: src/[Feature]/Migrations/V###_Description.php
+ * Namespace: Preparing_Pets\[PluginSuffix]\[Feature]\Migrations
+ *
+ * Benefits of Feature-Based Organization:
+ * - ✅ Superior modularity - features are self-contained
+ * - ✅ Better team collaboration - clear ownership boundaries
+ * - ✅ Easier refactoring - move/remove entire features
+ * - ✅ Improved discoverability - migrations next to feature code
+ * - ✅ Scales better as plugin grows
+ *
+ * @package Preparing_Pets_[PluginSuffix]\[Feature]\Migrations
+ * @since 1.0.0
+ * @author Preparing Pets
+ */
+
+namespace Preparing_Pets\Core\Analytics\Migrations;
+
+use Preparing_Pets\Core\DB\BaseMigration;
+
+if (!defined('ABSPATH')) {
+    exit;
+}
+
+/**
+ * Example feature-based migration for Analytics feature
+ *
+ * This demonstrates the recommended approach for organizing migrations
+ * by feature rather than centralizing them all in one directory.
+ */
+class V100_CreateAnalyticsTables extends BaseMigration {
+
+    /**
+     * Target version for this migration
+     *
+     * @return string HARDCODED target version (never use get_plugin_data here)
+     */
+    public function targetVersion(): string {
+        return '1.0.0'; // HARDCODED target version
+    }
+
+    /**
+     * Execute the migration
+     *
+     * @return void
+     */
+    protected function migrate(): void {
+        $this->logger->info("🔄 Creating analytics feature tables");
+
+        // Create analytics events table
+        $this->createAnalyticsEventsTable();
+
+        // Create analytics summaries table
+        $this->createAnalyticsSummariesTable();
+
+        $this->logger->info("✅ Analytics feature tables created successfully");
+    }
+
+    /**
+     * Check if this migration should run
+     *
+     * @param \wpdb $wpdb WordPress database object
+     * @param \Preparing_Pets\Core\DB\SchemaInspector $inspector Database inspector
+     * @return bool True if migration should run
+     */
+    public function canRun(\wpdb $wpdb, \Preparing_Pets\Core\DB\SchemaInspector $inspector): bool {
+        $events_table = $wpdb->prefix . 'prep_analytics_events';
+        $summaries_table = $wpdb->prefix . 'prep_analytics_summaries';
+
+        // Run if either table doesn't exist
+        return !$inspector->tableExists($events_table) ||
+               !$inspector->tableExists($summaries_table);
+    }
+
+    /**
+     * Create analytics events table
+     *
+     * @return void
+     */
+    private function createAnalyticsEventsTable(): void {
+        $table = $this->wpdb->prefix . 'prep_analytics_events';
+        $charset = $this->getCharsetCollate();
+
+        $sql = "CREATE TABLE `{$table}` (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            event_type VARCHAR(50) NOT NULL COMMENT 'Type of analytics event',
+            event_data LONGTEXT NULL COMMENT 'JSON data for the event',
+            user_id BIGINT UNSIGNED NULL COMMENT 'WordPress user ID if available',
+            anon_id CHAR(36) NULL COMMENT 'Anonymous visitor ID',
+            session_id VARCHAR(100) NULL COMMENT 'Session identifier',
+            ip_address VARCHAR(45) NULL COMMENT 'IP address (IPv4 or IPv6)',
+            user_agent TEXT NULL COMMENT 'User agent string',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            KEY idx_event_type (event_type),
+            KEY idx_user_id (user_id),
+            KEY idx_anon_id (anon_id),
+            KEY idx_created_at (created_at),
+            KEY idx_session (session_id),
+            KEY idx_event_created (event_type, created_at)
+        ) {$charset};";
+
+        $this->dbDelta($sql);
+        $this->logger->info("Created analytics events table: {$table}");
+    }
+
+    /**
+     * Create analytics summaries table
+     *
+     * @return void
+     */
+    private function createAnalyticsSummariesTable(): void {
+        $table = $this->wpdb->prefix . 'prep_analytics_summaries';
+        $charset = $this->getCharsetCollate();
+
+        $sql = "CREATE TABLE `{$table}` (
+            id BIGINT UNSIGNED NOT NULL AUTO_INCREMENT,
+            summary_type VARCHAR(50) NOT NULL COMMENT 'Type of summary (daily, weekly, etc)',
+            summary_key VARCHAR(100) NOT NULL COMMENT 'Unique key for this summary',
+            summary_data LONGTEXT NOT NULL COMMENT 'JSON summary data',
+            period_start DATETIME NOT NULL COMMENT 'Start of summarized period',
+            period_end DATETIME NOT NULL COMMENT 'End of summarized period',
+            created_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP,
+            updated_at DATETIME NOT NULL DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
+            PRIMARY KEY (id),
+            UNIQUE KEY idx_unique_summary (summary_type, summary_key, period_start),
+            KEY idx_summary_type (summary_type),
+            KEY idx_period (period_start, period_end),
+            KEY idx_created_at (created_at)
+        ) {$charset};";
+
+        $this->dbDelta($sql);
+        $this->logger->info("Created analytics summaries table: {$table}");
+    }
+}

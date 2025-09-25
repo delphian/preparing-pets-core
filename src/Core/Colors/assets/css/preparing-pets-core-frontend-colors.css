@@ -1,0 +1,212 @@
+/**
+ * Preparing Pets Core - Frontend Colors CSS
+ * 
+ * Reusable CSS classes for the 5-area color system
+ * Always loaded on frontend for use by HTML builders
+ * 
+ * @package Preparing_Pets_Core
+ * @since 1.0.0
+ * @author Preparing Pets
+ */
+
+/* Website Classes */
+.pp-website { 
+    position: relative; 
+}
+
+.pp-website-bg-primary { 
+    background: var(--preparing-pets-website-background-primary) !important; 
+}
+
+.pp-website-bg-secondary { 
+    background: var(--preparing-pets-website-background-secondary) !important; 
+}
+
+.pp-website-border-primary { 
+    border-color: var(--preparing-pets-website-border-primary) !important; 
+}
+
+.pp-website-border-secondary { 
+    border-color: var(--preparing-pets-website-border-secondary) !important; 
+}
+
+.pp-website-border-primary-bottom { 
+    border-bottom: 2px solid var(--preparing-pets-website-border-primary) !important; 
+}
+
+.pp-website-text-primary { 
+    color: var(--preparing-pets-website-text-primary) !important; 
+}
+
+.pp-website-text-secondary { 
+    color: var(--preparing-pets-website-text-secondary) !important; 
+}
+
+.pp-website-header-primary { 
+    color: var(--preparing-pets-website-header-primary) !important; 
+}
+
+.pp-website-header-secondary { 
+    color: var(--preparing-pets-website-header-secondary) !important; 
+}
+
+/* Section Classes */
+.pp-section { 
+    position: relative; 
+}
+
+.pp-section-bg-primary { 
+    background: var(--preparing-pets-section-background-primary) !important; 
+}
+
+.pp-section-bg-secondary { 
+    background: var(--preparing-pets-section-background-secondary) !important; 
+}
+
+.pp-section-border-primary { 
+    border: 1px solid var(--preparing-pets-section-border-primary) !important; 
+}
+
+.pp-section-border-secondary { 
+    border: 1px solid var(--preparing-pets-section-border-secondary) !important; 
+}
+
+.pp-section-text-primary { 
+    color: var(--preparing-pets-section-text-primary) !important; 
+}
+
+.pp-section-text-secondary { 
+    color: var(--preparing-pets-section-text-secondary) !important; 
+}
+
+.pp-section-header-primary { 
+    color: var(--preparing-pets-section-header-primary) !important; 
+}
+
+.pp-section-header-secondary { 
+    color: var(--preparing-pets-section-header-secondary) !important; 
+}
+
+/* Card Classes */
+.pp-card { 
+    position: relative; 
+}
+
+.pp-card-bg-primary { 
+    background: var(--preparing-pets-card-background-primary) !important; 
+}
+
+.pp-card-bg-secondary { 
+    background: var(--preparing-pets-card-background-secondary) !important; 
+}
+
+.pp-card-border-primary { 
+    border: 1px solid var(--preparing-pets-card-border-primary) !important; 
+}
+
+.pp-card-border-secondary { 
+    border: 1px solid var(--preparing-pets-card-border-secondary) !important; 
+}
+
+.pp-card-text-primary { 
+    color: var(--preparing-pets-card-text-primary) !important; 
+}
+
+.pp-card-text-secondary { 
+    color: var(--preparing-pets-card-text-secondary) !important; 
+}
+
+.pp-card-header-primary { 
+    color: var(--preparing-pets-card-header-primary) !important; 
+}
+
+.pp-card-header-secondary { 
+    color: var(--preparing-pets-card-header-secondary) !important; 
+}
+
+/* Button Classes */
+.pp-button { 
+    position: relative; 
+}
+
+.pp-button-bg-primary { 
+    background: var(--preparing-pets-button-background-primary) !important; 
+}
+
+.pp-button-bg-secondary { 
+    background: var(--preparing-pets-button-background-secondary) !important; 
+}
+
+.pp-button-border-primary { 
+    border: 1px solid var(--preparing-pets-button-border-primary) !important; 
+}
+
+.pp-button-border-secondary { 
+    border: 1px solid var(--preparing-pets-button-border-secondary) !important; 
+}
+
+.pp-button-text-primary { 
+    color: var(--preparing-pets-button-text-primary) !important; 
+}
+
+.pp-button-text-secondary { 
+    color: var(--preparing-pets-button-text-secondary) !important; 
+}
+
+.pp-button-header-primary { 
+    color: var(--preparing-pets-button-header-primary) !important; 
+}
+
+.pp-button-header-secondary { 
+    color: var(--preparing-pets-button-header-secondary) !important; 
+}
+
+/* Status Classes */
+.pp-status { 
+    position: relative; 
+}
+
+.pp-status-bg-primary { 
+    background: var(--preparing-pets-status-background-primary) !important; 
+}
+
+.pp-status-bg-secondary { 
+    background: var(--preparing-pets-status-background-secondary) !important; 
+}
+
+.pp-status-border-primary { 
+    border: 1px solid var(--preparing-pets-status-border-primary) !important; 
+}
+
+.pp-status-border-secondary { 
+    border: 1px solid var(--preparing-pets-status-border-secondary) !important; 
+}
+
+.pp-status-text-primary { 
+    color: var(--preparing-pets-status-text-primary) !important; 
+}
+
+.pp-status-text-secondary { 
+    color: var(--preparing-pets-status-text-secondary) !important; 
+}
+
+.pp-status-header-primary { 
+    color: var(--preparing-pets-status-header-primary) !important; 
+}
+
+.pp-status-header-secondary { 
+    color: var(--preparing-pets-status-header-secondary) !important; 
+}
+
+/* Typography Size Classes */
+.pp-text-size-large { 
+    font-size: 24px !important; 
+}
+
+.pp-text-size-medium { 
+    font-size: 20px !important; 
+}
+
+.pp-text-size-small { 
+    font-size: 16px !important; 
+}

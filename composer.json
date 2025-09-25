@@ -1,0 +1,27 @@
+{
+    "version": "1.0.0",
+    "name": "preparing-pets/core",
+    "description": "Core plugin required by all other Preparing Pets plugins. Features integrated identity management for unified user tracking, comprehensive database migration SDK, and advanced logging SDK for WordPress development.",
+    "type": "wordpress-plugin",
+    "license": "proprietary",
+    "authors": [
+        {
+            "name": "Preparing Pets",
+            "homepage": "https://preparingpets.com"
+        }
+    ],
+    "require": {
+        "php": ">=8.1"
+    },
+    "autoload": {
+        "psr-4": {
+            "Preparing_Pets\\": "src/"
+        }
+    },
+    "config": {
+        "optimize-autoloader": true,
+        "platform": {
+            "php": "8.1"
+        }
+    }
+}
